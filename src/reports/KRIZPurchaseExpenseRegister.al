@@ -14,6 +14,9 @@ report 50033 "Kriz Purchase Expense Register"
                 PurchInvHeader: Record "Purch. Inv. Header";
                 VendorRec: Record Vendor;
                 TDSEntry: Record "TDS Entry";
+                GLEntry: Record "G/L Entry";
+                StateRec: Record State;
+                GLAccountRec: Record "G/L Account";
                 TDSAmount: Decimal;
                 TDSPercent: Decimal;
                 SGSTRate: Decimal;
@@ -24,7 +27,7 @@ report 50033 "Kriz Purchase Expense Register"
                 IGSTAmt: Decimal;
                 TotalGSTAmt: Decimal;
                 HSNCode: Code[20];
-                StateRec: Record State;
+                IsFirstLine: Boolean;
             begin
                 // Skip if a Posted Purchase Invoice Header exists for this Document No.
                 if PurchInvHeader.Get("Vendor Ledger Entry"."Document No.") then
@@ -39,97 +42,133 @@ report 50033 "Kriz Purchase Expense Register"
                 if not StateRec.Get(VendorRec."State Code") then
                     Clear(StateRec);
 
-                // Fetch TDS details if applicable
-                TDSAmount := 0;
-                TDSPercent := 0;
-                TDSEntry.Reset();
-                TDSEntry.SetRange("Document No.", "Vendor Ledger Entry"."Document No.");
-                if TDSEntry.FindFirst() then begin
-                    TDSAmount := Abs(TDSEntry."TDS Amount");
-                    TDSPercent := TDSEntry."TDS %";
+                // Fetch G/L Entries where System-Created Entry is FALSE
+                GLEntry.Reset();
+                GLEntry.SetRange("Document No.", "Vendor Ledger Entry"."Document No.");
+                GLEntry.SetRange("System-Created Entry", false);
+
+                if GLEntry.FindSet() then begin
+                    IsFirstLine := true;
+                    repeat
+                        // Reset TDS and GST values for each loop iteration
+                        TDSAmount := 0;
+                        TDSPercent := 0;
+                        SGSTRate := 0;
+                        SGSTAmt := 0;
+                        CGSTRate := 0;
+                        CGSTAmt := 0;
+                        IGSTRate := 0;
+                        IGSTAmt := 0;
+                        TotalGSTAmt := 0;
+                        HSNCode := '';
+
+                        // Retrieve G/L Account details
+                        if not GLAccountRec.Get(GLEntry."G/L Account No.") then
+                            Clear(GLAccountRec);
+
+                        // Only retrieve TDS and GST for the FIRST G/L Entry line
+                        if IsFirstLine then begin
+                            // Fetch TDS details
+                            TDSEntry.Reset();
+                            TDSEntry.SetRange("Document No.", "Vendor Ledger Entry"."Document No.");
+                            if TDSEntry.FindFirst() then begin
+                                TDSAmount := Abs(TDSEntry."TDS Amount");
+                                TDSPercent := TDSEntry."TDS %";
+                            end;
+
+                            // Fetch GST Details from Detailed GST Ledger Entry
+                            GetGSTDetailsFromDocument(
+                                "Vendor Ledger Entry"."Document No.",
+                                0,
+                                SGSTRate,
+                                SGSTAmt,
+                                CGSTRate,
+                                CGSTAmt,
+                                IGSTRate,
+                                IGSTAmt,
+                                TotalGSTAmt,
+                                HSNCode
+                            );
+
+                            // Mark flag as false so subsequent lines skip TDS/GST retrieval
+                            IsFirstLine := false;
+                        end;
+
+                        // Build Data Array for Excel Output
+                        Clear(txtData);
+                        txtData[1] := Format("Vendor Ledger Entry"."Document Type");
+                        txtData[2] := Format("Vendor Ledger Entry"."Posting Date", 0, '<Day,2>-<Month,2>-<Year4>');
+                        txtData[3] := "Vendor Ledger Entry"."Document No.";
+                        txtData[4] := "Vendor Ledger Entry"."Vendor No.";
+                        txtData[5] := VendorRec.Name;
+                        txtData[6] := "Vendor Ledger Entry"."External Document No.";
+                        txtData[7] := Format("Vendor Ledger Entry"."Document Date", 0, '<Day,2>-<Month,2>-<Year4>');
+                        txtData[8] := VendorRec."State Code";
+                        txtData[9] := StateRec."State Code (GST Reg. No.)";
+                        txtData[10] := VendorRec."GST Registration No.";
+                        txtData[11] := VendorRec.City;
+                        txtData[12] := ''; // Ship To GST
+                        txtData[13] := ''; // Ship To City
+                        txtData[14] := HSNCode;
+
+                        // Line amount per G/L Entry
+                        txtData[15] := Format(Abs(GLEntry.Amount));
+
+                        // Populating GST values (populates values for 1st line, 0 for remaining lines)
+                        txtData[16] := Format(SGSTRate + CGSTRate + IGSTRate); // Total GST %
+                        txtData[17] := Format(SGSTRate);
+                        txtData[18] := Format(SGSTAmt);
+                        txtData[19] := Format(CGSTRate);
+                        txtData[20] := Format(CGSTAmt);
+                        txtData[21] := Format(IGSTRate);
+                        txtData[22] := Format(IGSTAmt);
+                        txtData[23] := Format(TotalGSTAmt);
+
+                        txtData[24] := Format(Abs(GLEntry.Amount + TotalGSTAmt)); // Amount To Vendor
+                        txtData[25] := Format(TDSPercent);
+                        txtData[26] := Format(TDSAmount);
+                        txtData[27] := Format(Abs("Vendor Ledger Entry"."Remaining Amount"));
+                        txtData[28] := GLEntry.Description; // Using G/L Line Description
+                        txtData[29] := GLEntry."Global Dimension 1 Code";
+                        txtData[30] := GLEntry."Global Dimension 2 Code";
+                        txtData[31] := '';
+                        txtData[32] := '';
+                        txtData[33] := '';
+                        txtData[34] := '';
+                        txtData[35] := '';
+                        txtData[36] := "Vendor Ledger Entry"."External Document No.";
+                        txtData[37] := '';
+                        txtData[38] := "Vendor Ledger Entry"."Payment Method Code";
+                        txtData[39] := Format("Vendor Ledger Entry"."Due Date", 0, '<Day,2>-<Month,2>-<Year4>');
+                        txtData[40] := '';
+                        txtData[41] := '';
+                        txtData[42] := '';
+                        txtData[43] := '';
+                        txtData[44] := '';
+                        txtData[45] := '';
+                        txtData[46] := "Vendor Ledger Entry"."Vendor Posting Group";
+                        txtData[47] := '';
+                        txtData[48] := '';
+                        txtData[49] := '';
+                        txtData[50] := '';
+                        txtData[51] := '';
+                        txtData[52] := '';
+                        txtData[53] := '';
+                        txtData[54] := VendorRec."GST Registration No.";
+
+                        // Appended fields at the end of the Excel sheet
+                        txtData[55] := "Vendor Ledger Entry"."Location Code";
+                        txtData[56] := GLEntry."G/L Account No.";
+                        txtData[57] := GLAccountRec.Name;
+
+                        MakeExcelDataBody();
+                    until GLEntry.Next() = 0;
                 end;
-
-                // Fetch GST Details from Detailed GST Ledger Entry
-                GetGSTDetailsFromDocument(
-                    "Vendor Ledger Entry"."Document No.",
-                    0,
-                    SGSTRate,
-                    SGSTAmt,
-                    CGSTRate,
-                    CGSTAmt,
-                    IGSTRate,
-                    IGSTAmt,
-                    TotalGSTAmt,
-                    HSNCode
-                );
-
-                // Build Data Array for non-Purchase Invoice entries
-                Clear(txtData);
-                txtData[1] := Format("Vendor Ledger Entry"."Document Type");
-                txtData[2] := Format("Vendor Ledger Entry"."Posting Date", 0, '<Day,2>-<Month,2>-<Year4>');
-                txtData[3] := "Vendor Ledger Entry"."Document No.";
-                txtData[4] := "Vendor Ledger Entry"."Vendor No.";
-                txtData[5] := VendorRec.Name;
-                txtData[6] := "Vendor Ledger Entry"."External Document No."; // Vendor Invoice No / Ref No
-                txtData[7] := Format("Vendor Ledger Entry"."Document Date", 0, '<Day,2>-<Month,2>-<Year4>');
-                txtData[8] := VendorRec."State Code";
-                txtData[9] := staterec."State Code (GST Reg. No.)";
-                txtData[10] := VendorRec."GST Registration No.";
-                txtData[11] := VendorRec.City;
-                txtData[12] := ''; // Ship To GST
-                txtData[13] := ''; // Ship To City
-                txtData[14] := HSNCode;
-                txtData[15] := Format(abs("Vendor Ledger Entry"."Original Amount")); // Line/Original Amount
-
-                // Populating GST values retrieved from Detailed GST Ledger Entry
-                txtData[16] := Format(SGSTRate + CGSTRate + IGSTRate); // Total GST %
-                txtData[17] := Format(SGSTRate);
-                txtData[18] := Format(SGSTAmt);
-                txtData[19] := Format(CGSTRate);
-                txtData[20] := Format(CGSTAmt);
-                txtData[21] := Format(IGSTRate);
-                txtData[22] := Format(IGSTAmt);
-                txtData[23] := Format(TotalGSTAmt);
-
-                txtData[24] := Format(abs("Vendor Ledger Entry"."Original Amount" + TotalGSTAmt)); // Amount To Vendor
-                txtData[25] := Format(TDSPercent);
-                txtData[26] := Format(TDSAmount);
-                txtData[27] := Format(Abs("Vendor Ledger Entry"."Remaining Amount"));
-                txtData[28] := "Vendor Ledger Entry".Description;
-                txtData[29] := "Vendor Ledger Entry"."Global Dimension 1 Code";
-                txtData[30] := VendorRec."Global Dimension 2 Code";
-                txtData[31] := '';
-                txtData[32] := '';
-                txtData[33] := '';
-                txtData[34] := '';
-                txtData[35] := '';
-                txtData[36] := "Vendor Ledger Entry"."External Document No.";
-                txtData[37] := '';
-                txtData[38] := "Vendor Ledger Entry"."Payment Method Code";
-                txtData[39] := Format("Vendor Ledger Entry"."Due Date", 0, '<Day,2>-<Month,2>-<Year4>');
-                txtData[40] := '';
-                txtData[41] := '';
-                txtData[42] := '';
-                txtData[43] := '';
-                txtData[44] := '';
-                txtData[45] := '';
-                txtData[46] := "Vendor Ledger Entry"."Vendor Posting Group";
-                txtData[47] := '';
-                txtData[48] := '';
-                txtData[49] := '';
-                txtData[50] := '';
-                txtData[51] := '';
-                txtData[52] := '';
-                txtData[53] := '';
-                txtData[54] := VendorRec."GST Registration No.";
-                txtData[55] := '';
-
-                MakeExcelDataBody();
             end;
 
             trigger OnPreDataItem()
             begin
-                setfilter("Document Type", '%1', "Document Type"::Invoice);
+                SetFilter("Document Type", '%1', "Document Type"::Invoice);
                 if VendorNo <> '' then
                     SetRange("Vendor No.", VendorNo);
 
@@ -164,7 +203,6 @@ report 50033 "Kriz Purchase Expense Register"
                         ApplicationArea = All;
                     }
                 }
-
             }
         }
     }
@@ -200,7 +238,6 @@ report 50033 "Kriz Purchase Expense Register"
     var
         DetailedGSTLedgerEntry: Record "Detailed GST Ledger Entry";
     begin
-        // Reset output variables
         SGSTRate := 0;
         SGSTAmt := 0;
         CGSTRate := 0;
@@ -208,7 +245,7 @@ report 50033 "Kriz Purchase Expense Register"
         IGSTRate := 0;
         IGSTAmt := 0;
         TotalGSTAmt := 0;
-        HSnCode := '';
+        HSNCode := '';
 
         DetailedGSTLedgerEntry.Reset();
         DetailedGSTLedgerEntry.SetRange("Document No.", DocNo);
@@ -235,7 +272,7 @@ report 50033 "Kriz Purchase Expense Register"
                             IGSTAmt += Abs(DetailedGSTLedgerEntry."GST Amount");
                         end;
                 end;
-                hsnCode := DetailedGSTLedgerEntry."HSN/SAC Code";
+                HSNCode := DetailedGSTLedgerEntry."HSN/SAC Code";
             until DetailedGSTLedgerEntry.Next() = 0;
 
         TotalGSTAmt := SGSTAmt + CGSTAmt + IGSTAmt;
@@ -305,7 +342,11 @@ report 50033 "Kriz Purchase Expense Register"
         TempExcelBuffer.AddColumn('Item Category Description', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
         TempExcelBuffer.AddColumn('Base Unit of Measure', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
         TempExcelBuffer.AddColumn('GSTIN', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
+
+        // New Headers
         TempExcelBuffer.AddColumn('Location Code', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
+        TempExcelBuffer.AddColumn('G/L Account No.', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
+        TempExcelBuffer.AddColumn('G/L Account Name', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
     end;
 
     procedure MakeExcelDataBody()
@@ -313,7 +354,7 @@ report 50033 "Kriz Purchase Expense Register"
         i: Integer;
     begin
         TempExcelBuffer.NewRow();
-        for i := 1 to 55 do
+        for i := 1 to 57 do
             TempExcelBuffer.AddColumn(txtData[i], FALSE, '', FALSE, FALSE, FALSE, '', TempExcelBuffer."Cell Type"::Text);
     end;
 

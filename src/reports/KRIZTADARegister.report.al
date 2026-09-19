@@ -21,7 +21,20 @@ report 50032 "TADA Register"
 
                 trigger OnAfterGetRecord()
                 begin
-                    TotalAmount := 0;
+                    // Calculate sum of all line-level expense fields
+                    TotalAmount := KRIZTADALinePost.LodgingBoarding +
+                                   KRIZTADALinePost.HotelExpense +
+                                   KRIZTADALinePost.TransportationConveyanceExp +
+                                   KRIZTADALinePost.FuelExpense +
+                                   KRIZTADALinePost.MaintenanceExpense +
+                                   KRIZTADALinePost.CourierExpense +
+                                   KRIZTADALinePost.FoodExpense +
+                                   KRIZTADALinePost.PhoneExpense +
+                                   KRIZTADALinePost.MedicalExpense +
+                                   KRIZTADALinePost.CabExpense +
+                                   KRIZTADALinePost.TravelExpense +
+                                   KRIZTADALinePost.MeetingExpense +
+                                   KRIZTADALinePost.SalesandMarketingMonthMetting;
                     txtData[17] := Format(KRIZTADALinePost.ExpenseDate);
                     txtData[18] := KRIZTADALinePost.FromCity;
                     txtData[19] := KRIZTADALinePost.ToCity;
@@ -46,7 +59,7 @@ report 50032 "TADA Register"
                     txtData[38] := Format(KRIZTADALinePost.PhoneExpenseInvoiceNum);
                     txtData[39] := Format(KRIZTADALinePost.PhoneExpense);
                     txtData[40] := Format(KRIZTADALinePost.MedicalExpense);
-
+                    txtData[43] := Format(TotalAmount);
                     txtData[56] := Format(KRIZTADALinePost.CabExpense);
                     txtData[57] := Format(KRIZTADALinePost.TravelExpense);
                     txtData[58] := Format(KRIZTADALinePost.MeetingExpense);
@@ -98,7 +111,7 @@ report 50032 "TADA Register"
                     txtData[16] := 'No';
                 txtData[41] := Format(KRIZTADAHeaderPost."Receiving Date");
                 txtData[42] := Format(KRIZTADAHeaderPost."Penalty Amount");
-                txtData[43] := Format(KRIZTADAHeaderPost."Total Amount");
+                //     txtData[43] := Format(KRIZTADAHeaderPost."Total Amount");
                 txtData[44] := KRIZTADALinePost.Remarks;
                 txtData[45] := Format(Employee."Employment Date");
                 txtData[46] := Format(Employee."Termination Date");
