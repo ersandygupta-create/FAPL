@@ -11,7 +11,7 @@
       <am:Name>MSRB</am:Name>
       <am:Version>15.1.30001.02</am:Version>
     </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2026-09-02T07:44:58.3323371Z</am:LastModifiedTimestamp>
+    <am:LastModifiedTimestamp>2026-10-07T08:54:34.9272958Z</am:LastModifiedTimestamp>
   </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -4508,7 +4508,8 @@ Cstr(Fields!LocationName.Value)+Chr(177)+
 Cstr(Fields!LocationGSTIN.Value)+Chr(177)+
 Cstr(Fields!LocationPAN.Value)+Chr(177)+
 Cstr(Fields!IRN.Value)+Chr(177)+Chr(177)+
-Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
+Cstr(Fields!AckDate.Value)+Chr(177)+Chr(177)+
+Cstr(Fields!PODate.Value)+Chr(177), 1)</Hidden>
                                             </Visibility>
                                             <Style>
                                               <Border>
@@ -5712,7 +5713,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                                       <Value />
                                       <Style>
                                         <FontStyle>Italic</FontStyle>
-                                        <FontSize>4pt</FontSize>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -5727,6 +5728,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                                       <Value>For </Value>
                                       <Style>
                                         <FontStyle>Italic</FontStyle>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -5734,12 +5736,14 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                                       <Value>=Code.GetData(9,1)</Value>
                                       <Style>
                                         <FontStyle>Italic</FontStyle>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                       </Style>
                                     </TextRun>
                                     <TextRun>
                                       <Value xml:space="preserve"> </Value>
                                       <Style>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -5753,6 +5757,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                                     <TextRun>
                                       <Value />
                                       <Style>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -5766,6 +5771,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                                     <TextRun>
                                       <Value />
                                       <Style>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -5779,6 +5785,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                                     <TextRun>
                                       <Value>Authorised Signatory</Value>
                                       <Style>
+                                        <FontSize>8pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
                                       </Style>
                                     </TextRun>
@@ -5790,7 +5797,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                               </Paragraphs>
                               <Left>0in</Left>
                               <Height>0.78125in</Height>
-                              <Width>7.6705in</Width>
+                              <Width>7.69828in</Width>
                               <Style>
                                 <Border>
                                   <Style>Solid</Style>
@@ -5979,18 +5986,6 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                     </Border>
                   </Style>
                 </Line>
-                <Line Name="Line2">
-                  <Top>2.41535in</Top>
-                  <Left>2.97343in</Left>
-                  <Height>1.14572in</Height>
-                  <Width>0in</Width>
-                  <ZIndex>1</ZIndex>
-                  <Style>
-                    <Border>
-                      <Style>Solid</Style>
-                    </Border>
-                  </Style>
-                </Line>
                 <Textbox Name="CompanyAddr6">
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
@@ -6013,7 +6008,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>2.71311cm</Left>
                   <Height>11.13039pt</Height>
                   <Width>4.80449cm</Width>
-                  <ZIndex>2</ZIndex>
+                  <ZIndex>1</ZIndex>
                   <Style>
                     <Border>
                       <Style>None</Style>
@@ -6066,7 +6061,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.11207cm</Left>
                   <Height>14.10057pt</Height>
                   <Width>19.44156cm</Width>
-                  <ZIndex>3</ZIndex>
+                  <ZIndex>2</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6095,7 +6090,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.11207cm</Left>
                   <Height>18.29987pt</Height>
                   <Width>19.44156cm</Width>
-                  <ZIndex>4</ZIndex>
+                  <ZIndex>3</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6130,7 +6125,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.07056cm</Left>
                   <Height>10.57975pt</Height>
                   <Width>19.48307cm</Width>
-                  <ZIndex>5</ZIndex>
+                  <ZIndex>4</ZIndex>
                   <Style>
                     <Border>
                       <Style>None</Style>
@@ -6152,7 +6147,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                           </Style>
                         </TextRun>
                         <TextRun>
-                          <Value>=Code.GetData(77,1)</Value>
+                          <Value>=":" &amp; Code.GetData(77,1)</Value>
                           <Style>
                             <FontFamily>Segoe UI</FontFamily>
                             <FontSize>8pt</FontSize>
@@ -6167,7 +6162,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Top>8.32663cm</Top>
                   <Height>12.4655pt</Height>
                   <Width>7.5176cm</Width>
-                  <ZIndex>6</ZIndex>
+                  <ZIndex>5</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6194,7 +6189,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Top>7.97385cm</Top>
                   <Height>11pt</Height>
                   <Width>7.5176cm</Width>
-                  <ZIndex>7</ZIndex>
+                  <ZIndex>6</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6228,7 +6223,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Top>7.62636cm</Top>
                   <Height>11pt</Height>
                   <Width>7.5176cm</Width>
-                  <ZIndex>8</ZIndex>
+                  <ZIndex>7</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6255,7 +6250,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Top>7.27358cm</Top>
                   <Height>11pt</Height>
                   <Width>7.5176cm</Width>
-                  <ZIndex>9</ZIndex>
+                  <ZIndex>8</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6284,7 +6279,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.04152cm</Left>
                   <Height>11pt</Height>
                   <Width>7.47608cm</Width>
-                  <ZIndex>10</ZIndex>
+                  <ZIndex>9</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6315,7 +6310,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.04152cm</Left>
                   <Height>11pt</Height>
                   <Width>7.47608cm</Width>
-                  <ZIndex>11</ZIndex>
+                  <ZIndex>10</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6344,7 +6339,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.02075cm</Left>
                   <Height>11pt</Height>
                   <Width>2.43983cm</Width>
-                  <ZIndex>12</ZIndex>
+                  <ZIndex>11</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6372,7 +6367,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>2.71311cm</Left>
                   <Height>11.51052pt</Height>
                   <Width>4.80449cm</Width>
-                  <ZIndex>13</ZIndex>
+                  <ZIndex>12</ZIndex>
                   <Style>
                     <Border>
                       <Style>None</Style>
@@ -6409,7 +6404,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>7.5652cm</Left>
                   <Height>11pt</Height>
                   <Width>2.32586cm</Width>
-                  <ZIndex>14</ZIndex>
+                  <ZIndex>13</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6437,7 +6432,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>11.62109cm</Left>
                   <Height>11pt</Height>
                   <Width>4.0765cm</Width>
-                  <ZIndex>15</ZIndex>
+                  <ZIndex>14</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6466,7 +6461,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.02075cm</Left>
                   <Height>11pt</Height>
                   <Width>2.43983cm</Width>
-                  <ZIndex>16</ZIndex>
+                  <ZIndex>15</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6494,7 +6489,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>2.71311cm</Left>
                   <Height>11.74989pt</Height>
                   <Width>4.80449cm</Width>
-                  <ZIndex>17</ZIndex>
+                  <ZIndex>16</ZIndex>
                   <Style>
                     <Border>
                       <Style>None</Style>
@@ -6531,7 +6526,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.02075cm</Left>
                   <Height>11pt</Height>
                   <Width>2.43983cm</Width>
-                  <ZIndex>18</ZIndex>
+                  <ZIndex>17</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6559,7 +6554,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>2.71311cm</Left>
                   <Height>11.50441pt</Height>
                   <Width>4.80449cm</Width>
-                  <ZIndex>19</ZIndex>
+                  <ZIndex>18</ZIndex>
                   <Style>
                     <Border>
                       <Style>None</Style>
@@ -6596,7 +6591,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.02075cm</Left>
                   <Height>11pt</Height>
                   <Width>2.43983cm</Width>
-                  <ZIndex>20</ZIndex>
+                  <ZIndex>19</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6622,9 +6617,9 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   </Paragraphs>
                   <Top>4.31679cm</Top>
                   <Left>2.71311cm</Left>
-                  <Height>24.14411pt</Height>
+                  <Height>12.0698pt</Height>
                   <Width>4.80449cm</Width>
-                  <ZIndex>21</ZIndex>
+                  <ZIndex>20</ZIndex>
                   <Style>
                     <Border>
                       <Style>None</Style>
@@ -6661,7 +6656,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.02075cm</Left>
                   <Height>11pt</Height>
                   <Width>2.43983cm</Width>
-                  <ZIndex>22</ZIndex>
+                  <ZIndex>21</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6686,11 +6681,11 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                       </Style>
                     </Paragraph>
                   </Paragraphs>
-                  <Top>3.14204cm</Top>
+                  <Top>3.52304cm</Top>
                   <Left>11.62109cm</Left>
                   <Height>11pt</Height>
                   <Width>4.0758cm</Width>
-                  <ZIndex>23</ZIndex>
+                  <ZIndex>22</ZIndex>
                   <Style>
                     <Border>
                       <Style>None</Style>
@@ -6718,11 +6713,11 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                       </Style>
                     </Paragraph>
                   </Paragraphs>
-                  <Top>3.13744cm</Top>
+                  <Top>3.51844cm</Top>
                   <Left>7.5645cm</Left>
                   <Height>11pt</Height>
                   <Width>2.30416cm</Width>
-                  <ZIndex>24</ZIndex>
+                  <ZIndex>23</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6746,11 +6741,11 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                       </Style>
                     </Paragraph>
                   </Paragraphs>
-                  <Top>3.5301cm</Top>
+                  <Top>3.9111cm</Top>
                   <Left>11.62109cm</Left>
                   <Height>11pt</Height>
                   <Width>4.0758cm</Width>
-                  <ZIndex>25</ZIndex>
+                  <ZIndex>24</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6775,11 +6770,11 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                       </Style>
                     </Paragraph>
                   </Paragraphs>
-                  <Top>3.5255cm</Top>
+                  <Top>3.9065cm</Top>
                   <Left>7.5645cm</Left>
                   <Height>11pt</Height>
                   <Width>2.30416cm</Width>
-                  <ZIndex>26</ZIndex>
+                  <ZIndex>25</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6803,11 +6798,11 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                       </Style>
                     </Paragraph>
                   </Paragraphs>
-                  <Top>3.93119cm</Top>
+                  <Top>4.31219cm</Top>
                   <Left>11.62109cm</Left>
                   <Height>11pt</Height>
                   <Width>4.0758cm</Width>
-                  <ZIndex>27</ZIndex>
+                  <ZIndex>26</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6832,11 +6827,11 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                       </Style>
                     </Paragraph>
                   </Paragraphs>
-                  <Top>3.92659cm</Top>
+                  <Top>4.30759cm</Top>
                   <Left>7.56044cm</Left>
                   <Height>11pt</Height>
                   <Width>2.33062cm</Width>
-                  <ZIndex>28</ZIndex>
+                  <ZIndex>27</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6861,10 +6856,9 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                     </Paragraph>
                   </Paragraphs>
                   <Top>4.76375cm</Top>
-                  <Left>7.5645cm</Left>
                   <Height>9.58041pt</Height>
-                  <Width>2.32656cm</Width>
-                  <ZIndex>29</ZIndex>
+                  <Width>2.46058cm</Width>
+                  <ZIndex>28</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6888,11 +6882,11 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                       </Style>
                     </Paragraph>
                   </Paragraphs>
-                  <Top>4.35453cm</Top>
+                  <Top>4.73553cm</Top>
                   <Left>11.62109cm</Left>
                   <Height>11pt</Height>
                   <Width>4.0758cm</Width>
-                  <ZIndex>30</ZIndex>
+                  <ZIndex>29</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6917,11 +6911,11 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                       </Style>
                     </Paragraph>
                   </Paragraphs>
-                  <Top>4.34993cm</Top>
+                  <Top>4.73093cm</Top>
                   <Left>7.5645cm</Left>
                   <Height>11pt</Height>
                   <Width>2.30416cm</Width>
-                  <ZIndex>31</ZIndex>
+                  <ZIndex>30</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6946,15 +6940,20 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                       </Style>
                     </Paragraph>
                   </Paragraphs>
-                  <Top>4.70907cm</Top>
-                  <Left>11.62109cm</Left>
-                  <Height>11pt</Height>
-                  <Width>4.0758cm</Width>
-                  <ZIndex>32</ZIndex>
+                  <Top>4.74259cm</Top>
+                  <Left>2.71311cm</Left>
+                  <Height>10.04995pt</Height>
+                  <Width>4.80449cm</Width>
+                  <ZIndex>31</ZIndex>
                   <Style>
                     <Border>
                       <Style>None</Style>
                     </Border>
+                    <RightBorder>
+                      <Color>Black</Color>
+                      <Style>Solid</Style>
+                      <Width>1pt</Width>
+                    </RightBorder>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
                   </Style>
@@ -6980,8 +6979,8 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Top>6.91375cm</Top>
                   <Left>0.04777cm</Left>
                   <Height>11pt</Height>
-                  <Width>7.46983cm</Width>
-                  <ZIndex>33</ZIndex>
+                  <Width>12.26724cm</Width>
+                  <ZIndex>32</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -6992,7 +6991,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.01881in</Left>
                   <Height>0in</Height>
                   <Width>7.67947in</Width>
-                  <ZIndex>34</ZIndex>
+                  <ZIndex>33</ZIndex>
                   <Style>
                     <Border>
                       <Style>Solid</Style>
@@ -7022,7 +7021,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.02075cm</Left>
                   <Height>11pt</Height>
                   <Width>2.43983cm</Width>
-                  <ZIndex>35</ZIndex>
+                  <ZIndex>34</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -7033,7 +7032,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0in</Left>
                   <Height>0in</Height>
                   <Width>7.69828in</Width>
-                  <ZIndex>36</ZIndex>
+                  <ZIndex>35</ZIndex>
                   <Style>
                     <Border>
                       <Style>Solid</Style>
@@ -7063,7 +7062,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>0.02075cm</Left>
                   <Height>11pt</Height>
                   <Width>2.43983cm</Width>
-                  <ZIndex>37</ZIndex>
+                  <ZIndex>36</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -7075,7 +7074,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetData(108,1)</Value>
+                          <Value>=": " &amp; Code.GetData(108,1)</Value>
                           <Style>
                             <FontFamily>Segoe UI</FontFamily>
                             <FontSize>8pt</FontSize>
@@ -7092,7 +7091,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>2.71311cm</Left>
                   <Height>11pt</Height>
                   <Width>16.48323cm</Width>
-                  <ZIndex>38</ZIndex>
+                  <ZIndex>37</ZIndex>
                   <Style>
                     <VerticalAlign>Top</VerticalAlign>
                     <PaddingLeft>2pt</PaddingLeft>
@@ -7104,7 +7103,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=First(Fields!AckDate.Value, "DataSet_Result")</Value>
+                          <Value>=": " &amp; First(Fields!AckDate.Value, "DataSet_Result")</Value>
                           <Style>
                             <FontFamily>Segoe UI</FontFamily>
                             <FontSize>8pt</FontSize>
@@ -7122,7 +7121,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>2.71311cm</Left>
                   <Height>11pt</Height>
                   <Width>16.48323cm</Width>
-                  <ZIndex>39</ZIndex>
+                  <ZIndex>38</ZIndex>
                   <Style>
                     <Border>
                       <Style>None</Style>
@@ -7140,7 +7139,7 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                   <Left>6.17222in</Left>
                   <Height>1.14165in</Height>
                   <Width>1.52606in</Width>
-                  <ZIndex>40</ZIndex>
+                  <ZIndex>39</ZIndex>
                   <ToolTip>=First(Fields!QRCode.Value, "DataSet_Result")</ToolTip>
                   <Style>
                     <Border>
@@ -7148,6 +7147,67 @@ Cstr(Fields!AckDate.Value)+Chr(177), 1)</Hidden>
                     </Border>
                   </Style>
                 </Image>
+                <Textbox Name="CustAddr19">
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>PO Date</Value>
+                          <Style>
+                            <FontFamily>Segoe UI</FontFamily>
+                            <FontSize>8pt</FontSize>
+                            <FontWeight>Normal</FontWeight>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style>
+                        <TextAlign>Left</TextAlign>
+                      </Style>
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>3.09847cm</Top>
+                  <Left>7.5645cm</Left>
+                  <Height>11pt</Height>
+                  <Width>2.32586cm</Width>
+                  <ZIndex>40</ZIndex>
+                  <Style>
+                    <VerticalAlign>Top</VerticalAlign>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="CustAddr20">
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=": "&amp; First(Fields!PODate.Value, "DataSet_Result")</Value>
+                          <Style>
+                            <FontFamily>Segoe UI</FontFamily>
+                            <FontSize>8pt</FontSize>
+                            <Format>dd/MM/yyy</Format>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style>
+                        <TextAlign>Left</TextAlign>
+                      </Style>
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>3.08596cm</Top>
+                  <Left>11.62109cm</Left>
+                  <Height>11pt</Height>
+                  <Width>4.0758cm</Width>
+                  <ZIndex>41</ZIndex>
+                  <Style>
+                    <Border>
+                      <Style>None</Style>
+                    </Border>
+                    <VerticalAlign>Top</VerticalAlign>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
               </ReportItems>
               <KeepTogether>true</KeepTogether>
               <Top>0.02113cm</Top>
@@ -7740,6 +7800,9 @@ End Function</Code>
         </Field>
         <Field Name="OrderNo_SalesInvoiceHdr">
           <DataField>OrderNo_SalesInvoiceHdr</DataField>
+        </Field>
+        <Field Name="PODate">
+          <DataField>PODate</DataField>
         </Field>
         <Field Name="CustAddr7">
           <DataField>CustAddr7</DataField>

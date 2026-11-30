@@ -6,7 +6,7 @@
             "request": "launch",
             "type": "al",
             "environmentType": "Sandbox",
-            "environmentName": "SB02092026",
+            "environmentName": "SB220926",
             "tenant": "cca4a8c2-eae4-499a-8df8-304cc825c6bd",
             "server": "https://businesscentral.dynamics.com",
             "startupObjectId": 22,

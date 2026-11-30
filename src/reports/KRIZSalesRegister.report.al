@@ -181,8 +181,8 @@ report 50014 "Sales Register"
 
                 txtData[45] := BusinessUnit;
                 txtData[46] := CostCenter;
-                txtData[47] := "External Document No.";
-                txtData[48] := '';
+                txtData[47] := "PO No.";
+                txtData[48] := format("PO Date");
                 txtData[49] := Crop;
                 txtData[50] := BudgetType;
 
@@ -360,7 +360,7 @@ report 50014 "Sales Register"
 
                 txtData[45] := BusinessUnit;
                 txtData[46] := CostCenter;
-                txtData[47] := "External Document No.";
+                txtData[47] := '';
                 txtData[48] := '';
                 txtData[49] := Crop;
                 txtData[50] := BudgetType;

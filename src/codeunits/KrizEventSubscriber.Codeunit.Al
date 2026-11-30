@@ -39,6 +39,15 @@ codeunit 50002 "Kriz Event Subscriber"
     begin
         TransShptHeader."Kriz Shipping Id" := TransHeader."Kriz Shipping Id";
     end;
+
+
+
+    // Copy to Posted Transfer Receipt
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", 'OnBeforeTransRcptHeaderInsert', '', false, false)]
+    local procedure OnBeforeTransRcptHeaderInsert(var TransferReceiptHeader: Record "Transfer Receipt Header"; TransferHeader: Record "Transfer Header")
+    begin
+        TransferReceiptHeader."Kriz Shipping Id" := TransferHeader."Kriz Shipping Id";
+    end;
     // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Condition Mgmt.", 'OnBeforeCalcDecimal', '', false, false)]
     //     // [EventSubscriber(
     //     //     ObjectType::Codeunit,

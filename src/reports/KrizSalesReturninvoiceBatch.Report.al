@@ -169,7 +169,7 @@ report 50008 "Kriz Sale Return Invoice Batch"
                     column(CustAddr4; CustAddr[4] + ' ' + CustAddr[5])
                     {
                     }
-                    column(CompanyAddr4; Loc.City + '-' + Loc."Post Code" + ',' + RecState.Description)//CompanyAddr[4])
+                    column(CompanyAddr4; Loc.City + '-' + Loc."Post Code" + ',' + LocState.Description)//CompanyAddr[4])
                     {
                     }
 
@@ -1105,6 +1105,7 @@ report 50008 "Kriz Sale Return Invoice Batch"
                 //ShowShippingAddr := False; //"Sell-to Customer No." <> "Bill-to Customer No.";
 
                 Loc.Get("Location Code");
+                LocState.Get(loc."State Code");
 
 
                 if Loc."E-Mail" <> '' then begin
@@ -1300,6 +1301,7 @@ report 50008 "Kriz Sale Return Invoice Batch"
         ShipmentMethod: Record "Shipment Method";
         ShippingAgent: Record "Shipping Agent";
         RecState: Record State;
+        LocState: Record State;
         Contact: Record Contact;
         ShipToContact: Record Contact;
         VATAmountLine: Record "VAT Amount Line";

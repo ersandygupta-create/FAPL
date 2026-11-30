@@ -9,6 +9,7 @@ report 50033 "Kriz Purchase Expense Register"
     {
         dataitem("Vendor Ledger Entry"; "Vendor Ledger Entry")
         {
+
             trigger OnAfterGetRecord()
             var
                 PurchInvHeader: Record "Purch. Inv. Header";
@@ -46,6 +47,7 @@ report 50033 "Kriz Purchase Expense Register"
                 GLEntry.Reset();
                 GLEntry.SetRange("Document No.", "Vendor Ledger Entry"."Document No.");
                 GLEntry.SetRange("System-Created Entry", false);
+                glentry.SetRange("Source code", "Vendor Ledger Entry"."Source Code");
 
                 if GLEntry.FindSet() then begin
                     IsFirstLine := true;
@@ -72,7 +74,7 @@ report 50033 "Kriz Purchase Expense Register"
                             TDSEntry.Reset();
                             TDSEntry.SetRange("Document No.", "Vendor Ledger Entry"."Document No.");
                             if TDSEntry.FindFirst() then begin
-                                TDSAmount := Abs(TDSEntry."TDS Amount");
+                                TDSAmount := (TDSEntry."TDS Amount");
                                 TDSPercent := TDSEntry."TDS %";
                             end;
 
@@ -112,7 +114,7 @@ report 50033 "Kriz Purchase Expense Register"
                         txtData[14] := HSNCode;
 
                         // Line amount per G/L Entry
-                        txtData[15] := Format(Abs(GLEntry.Amount));
+                        txtData[15] := Format((GLEntry.Amount));
 
                         // Populating GST values (populates values for 1st line, 0 for remaining lines)
                         txtData[16] := Format(SGSTRate + CGSTRate + IGSTRate); // Total GST %
@@ -124,18 +126,22 @@ report 50033 "Kriz Purchase Expense Register"
                         txtData[22] := Format(IGSTAmt);
                         txtData[23] := Format(TotalGSTAmt);
 
-                        txtData[24] := Format(Abs(GLEntry.Amount + TotalGSTAmt)); // Amount To Vendor
+                        txtData[24] := Format((GLEntry.Amount + TotalGSTAmt)); // Amount To Vendor
                         txtData[25] := Format(TDSPercent);
                         txtData[26] := Format(TDSAmount);
-                        txtData[27] := Format(Abs("Vendor Ledger Entry"."Remaining Amount"));
+                        txtData[27] := Format(("Vendor Ledger Entry"."Remaining Amount"));
                         txtData[28] := GLEntry.Description; // Using G/L Line Description
-                        txtData[29] := GLEntry."Global Dimension 1 Code";
-                        txtData[30] := GLEntry."Global Dimension 2 Code";
-                        txtData[31] := '';
-                        txtData[32] := '';
-                        txtData[33] := '';
-                        txtData[34] := '';
-                        txtData[35] := '';
+
+                        // --- UPDATED DIMENSION MAPPINGS ---
+                        txtData[29] := GetDimensionValue(GLEntry."Dimension Set ID", 'BRAND');
+                        txtData[30] := GetDimensionValue(GLEntry."Dimension Set ID", 'BU');
+                        txtData[31] := GetDimensionValue(GLEntry."Dimension Set ID", 'CC');
+                        txtData[32] := GetDimensionValue(GLEntry."Dimension Set ID", 'BUDGETTYPE');
+                        txtData[33] := GetDimensionValue(GLEntry."Dimension Set ID", 'CROP');
+                        txtData[34] := GetDimensionValue(GLEntry."Dimension Set ID", 'SP');
+                        txtData[35] := GetDimensionValue(GLEntry."Dimension Set ID", 'WORKER');
+                        // ----------------------------------
+
                         txtData[36] := "Vendor Ledger Entry"."External Document No.";
                         txtData[37] := '';
                         txtData[38] := "Vendor Ledger Entry"."Payment Method Code";
@@ -259,17 +265,17 @@ report 50033 "Kriz Purchase Expense Register"
                     'SGST', 'UTGST':
                         begin
                             SGSTRate := DetailedGSTLedgerEntry."GST %";
-                            SGSTAmt += Abs(DetailedGSTLedgerEntry."GST Amount");
+                            SGSTAmt += (DetailedGSTLedgerEntry."GST Amount");
                         end;
                     'CGST':
                         begin
                             CGSTRate := DetailedGSTLedgerEntry."GST %";
-                            CGSTAmt += Abs(DetailedGSTLedgerEntry."GST Amount");
+                            CGSTAmt += (DetailedGSTLedgerEntry."GST Amount");
                         end;
                     'IGST':
                         begin
                             IGSTRate := DetailedGSTLedgerEntry."GST %";
-                            IGSTAmt += Abs(DetailedGSTLedgerEntry."GST Amount");
+                            IGSTAmt += (DetailedGSTLedgerEntry."GST Amount");
                         end;
                 end;
                 HSNCode := DetailedGSTLedgerEntry."HSN/SAC Code";
@@ -368,4 +374,16 @@ report 50033 "Kriz Purchase Expense Register"
         TempExcelBuffer.SetFriendlyFilename(TxtRptLbl);
         TempExcelBuffer.OpenExcel();
     end;
+
+    // --- NEW PROCEDURE: Fetch Dimension Values from Dimension Set Entries ---
+    local procedure GetDimensionValue(DimSetID: Integer; DimCode: Code[20]): Code[20]
+    var
+        DimSetEntry: Record "Dimension Set Entry";
+    begin
+        if DimSetEntry.Get(DimSetID, DimCode) then
+            exit(DimSetEntry."Dimension Value Code");
+
+        exit('');
+    end;
+    // ------------------------------------------------------------------------
 }

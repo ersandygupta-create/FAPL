@@ -54,6 +54,7 @@ tableextension 50154 "KRIZ Transfer Shipment Header" extends "Transfer Shipment 
         {
             Caption = 'Kriz Shipping Id';
             DataClassification = ToBeClassified;
+            editable = false;
         }
 
 

@@ -74,10 +74,12 @@ report 50034 "Kriz Transfer Expense Register"
                     txtData[21] := '';//Format("Transfer Shipment Header"."E-Way Bill Date", 0, '<Day,2>-<Month,2>-<Year4>');
                     txtData[22] := 'Stock transfer';
                     txtData[23] := 'No';
-                    txtData[24] := ''; // IRN
-                    txtData[25] := ''; // MFG Date
-                    txtData[26] := ''; // Shipment Id
-                    txtData[27] := UserId();
+                    txtData[24] := "Transfer Shipment Header"."IRN Hash"; // IRN
+                    txtData[25] := Format("Transfer Shipment Header"."Acknowledgement Date", 0, '<Day,2>-<Month,2>-<Year4>'); // IRN Date txtData[26] := ''; // Shipment Id
+                    txtData[26] := '';
+                    txtData[27] := "Transfer Shipment Header"."Kriz Shipping Id"; // Shipment Id
+                    //txtData[28] := '';
+                    txtData[28] := UserId();
 
                     MakeExcelDataBody();
                 end;
@@ -156,10 +158,17 @@ report 50034 "Kriz Transfer Expense Register"
                     txtData[21] := '';//Format("Transfer Receipt Header"."E-Way Bill Date", 0, '<Day,2>-<Month,2>-<Year4>');
                     txtData[22] := 'Stock transfer';
                     txtData[23] := 'No';
-                    txtData[24] := ''; // IRN
-                    txtData[25] := ''; // MFG Date
-                    txtData[26] := ''; // Receipt Id
-                    txtData[27] := UserId();
+                    TransferShipmentHeader.Reset();
+                    TransferShipmentHeader.setrange("Kriz shipping Id", "Transfer Receipt Header"."Kriz Shipping Id");
+                    if TransferShipmentHeader.FindFirst() then begin
+                        txtData[24] := TransferShipmentHeader."IRN hash"; // IRN
+                        txtData[25] := Format(TransferShipmentHeader."Acknowledgement Date", 0, '<Day,2>-<Month,2>-<Year4>'); // IRN Date
+                    end;
+
+                    txtData[26] := ''; // MFG Date
+                    txtData[27] := "Transfer Receipt Header"."Kriz Shipping Id"; // Shipment Id
+                                                                                 // txtData[28] := ''; // Receipt Id
+                    txtData[28] := UserId();
 
                     MakeExcelDataBody();
                 end;
@@ -213,6 +222,7 @@ report 50034 "Kriz Transfer Expense Register"
         txtData: array[100] of Text[250];
         FromDate: Date;
         ToDate: Date;
+        TransferShipmentHeader: Record "Transfer Shipment Header";
 
     procedure GetGSTDetailsFromDocument(
         DocNo: Code[20];
@@ -274,7 +284,11 @@ report 50034 "Kriz Transfer Expense Register"
         TempExcelBuffer.AddColumn('Transfer Type', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
         TempExcelBuffer.AddColumn('Cancelled Transfer Order', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
         TempExcelBuffer.AddColumn('IRN', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
+        TempExcelBuffer.AddColumn('IRN Date', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
+
         TempExcelBuffer.AddColumn('MFG Date', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
+        //TempExcelBuffer.AddColumn('Reference Id', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
+
         TempExcelBuffer.AddColumn('Shipment Id', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
         TempExcelBuffer.AddColumn('User Id', FALSE, '', TRUE, FALSE, TRUE, '', TempExcelBuffer."Cell Type"::Text);
     end;
@@ -284,7 +298,7 @@ report 50034 "Kriz Transfer Expense Register"
         i: Integer;
     begin
         TempExcelBuffer.NewRow();
-        for i := 1 to 27 do
+        for i := 1 to 29 do
             TempExcelBuffer.AddColumn(txtData[i], FALSE, '', FALSE, FALSE, FALSE, '', TempExcelBuffer."Cell Type"::Text);
     end;
 

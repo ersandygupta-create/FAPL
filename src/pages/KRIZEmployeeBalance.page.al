@@ -110,7 +110,7 @@ Page 50004 "Employee Balance"
                             GLEntry.SetFilter("Posting Date", '..%1', Todate);
                             if GLAccountFilter <> '' then
                                 GLEntry.SetRange("G/L Account No.", GLAccountFilter);
-                            GLEntry.SetRange("Shortcut Dimension 6 Code", TempEmployee."No.");
+                            GLEntry.SetRange("Shortcut Dimension 5 Code", TempEmployee."No.");
                             if
                             GLEntry.FindSet() then
                                 repeat
@@ -147,7 +147,7 @@ Page 50004 "Employee Balance"
         if GLAccountFilter <> '' then
             GLEntry.SetRange("G/L Account No.", GLAccountFilter);
 
-        GLEntry.SetRange("Shortcut Dimension 6 Code", Rec."No.");
+        GLEntry.SetRange("Shortcut Dimension 5 Code", Rec."No.");
         if GLEntry.FindSet() then
             repeat
                 TotalAmt += GLEntry.Amount;

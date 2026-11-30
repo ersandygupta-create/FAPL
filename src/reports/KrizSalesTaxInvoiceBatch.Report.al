@@ -181,7 +181,7 @@ report 50007 "Kri Sales Tax Invoice Batch"
                     column(CustAddr4; CustAddr[4] + ' ' + CustAddr[5])
                     {
                     }
-                    column(CompanyAddr4; Loc.City + '-' + Loc."Post Code" + ',' + RecState.Description)//CompanyAddr[4])
+                    column(CompanyAddr4; Loc.City + '-' + Loc."Post Code" + ',' + ComState.Description)//CompanyAddr[4])
                     {
                     }
 
@@ -275,6 +275,8 @@ report 50007 "Kri Sales Tax Invoice Batch"
                     column(OrderNo_SalesInvoiceHdr; "Sales Invoice Header"."PO No.")
                     {
                     }
+                    column(PODate; Format(PODate, 0, '<Day,2>-<Month,2>-<Year4>'))
+                    { }
                     column(CustAddr7; CustAddr[7])
                     {
                     }
@@ -461,10 +463,13 @@ report 50007 "Kri Sales Tax Invoice Batch"
 
                         trigger OnAfterGetRecord()
                         begin
-                            if RecState.get("Sales Invoice Header"."Location Code") then;
+                            POdate := "sales Invoice Header"."PO Date";
+                            if ComLoc.get("Sales Invoice Header"."Location Code") then;
+                            if ComState.get(ComLoc."State Code") then;
                             DimText := GetDimensionText(DimSetEntry1, Number, Continue);
                             if not Continue then
                                 CurrReport.Break();
+
                         end;
                     }
                     dataitem("Sales Invoice Line"; "Sales Invoice Line")
@@ -1018,7 +1023,7 @@ report 50007 "Kri Sales Tax Invoice Batch"
             begin
 
                 CompanyStatev.Get(CompanyInfo."State Code");
-                HeadOfficeAdd := 'Regd. Office : ' + CompanyInfo.Address + CompanyInfo."Address 2" + ' , ' + CompanyInfo.City + '-' + CompanyInfo."Post Code" + ' ' + CompanyStatev.Description + ' E-Mail: ' + CompanyInfo."E-Mail";
+                HeadOfficeAdd := 'Regd. Office : ' + CompanyInfo.Address + CompanyInfo."Address 2" + ' , ' + CompanyInfo.City + '-' + CompanyInfo."Post Code";//+ ' ' + CompanyStatev.Description + ' E-Mail: ' + CompanyInfo."E-Mail";
                 RRLRNo := '';
                 RRLRDate := 0D;
                 VehicleNo := '';
@@ -1304,6 +1309,8 @@ report 50007 "Kri Sales Tax Invoice Batch"
         ShipmentMethod: Record "Shipment Method";
         ShippingAgent: Record "Shipping Agent";
         RecState: Record State;
+        ComState: Record State;
+        ComLoc: Record Location;
         Contact: Record Contact;
         ShipToContact: Record Contact;
         VATAmountLine: Record "VAT Amount Line";
@@ -1428,7 +1435,8 @@ report 50007 "Kri Sales Tax Invoice Batch"
         SupplementaryText: Text[30];
         VehicleNo: Text[30];
         CompanyAddr: array[8] of Text[50];
-        CustAddr: array[8] of Text[50];
+        CustAddr: array[8] of Text[100];
+        PODate: Date;
         EWaybillNo: Text[50];
         ShipToAddr: array[8] of Text[50];
         TotalExclVATText: Text[50];

@@ -2,7 +2,7 @@
   "id": "17915ad6-007f-47e3-a622-bdc71c467476",
   "name": "FAPL Customization",
   "publisher": "Krizzan",
-  "version": "1.0.0.79",
+  "version": "1.0.0.84",
   "brief": "Per Tenant Extension",
   "description": "Per Tenant Extension",
   "privacyStatement": "https://www.krizzanconsulting.com/",
@@ -16,7 +16,7 @@
       "id": "db643212-b7fb-4dd4-b5a8-cb44ac714461",
       "name": "India GST",
       "publisher": "Microsoft",
-      "version": "25.1.25873.25976"
+      "version": "27.0.0.0"
   },
   {
       "id": "D3C551DD-5903-4194-B153-04CED9D29A2C",

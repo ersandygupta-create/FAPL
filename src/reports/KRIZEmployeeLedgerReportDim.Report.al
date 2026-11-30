@@ -142,12 +142,12 @@ report 50013 "Employee Ledger Dimension"
             dataitem("G/L Entry"; "G/L Entry")
             {
                 //CalcFields = "Amount", "Debit Amount", "Credit Amount";
-                DataItemLink = "Shortcut Dimension 6 Code" = FIELD("No."),
+                DataItemLink = "Shortcut Dimension 5 Code" = FIELD("No."),
                                "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter");
-                DataItemTableView = SORTING("Shortcut Dimension 6 Code", "Posting Date")
+                DataItemTableView = SORTING("Shortcut Dimension 5 Code", "Posting Date")
                                     ORDER(Ascending) where(Reversed = filter(false),
-                                     "Shortcut Dimension 6 Code" = FILTER(<> ''));
+                                     "Shortcut Dimension 5 Code" = FILTER(<> ''));
 
                 RequestFilterFields = Reversed;
                 column(SRNo; SrNo)
@@ -174,7 +174,7 @@ report 50013 "Employee Ledger Dimension"
                 column(EntryNo_; "Entry No.")
                 {
                 }
-                column(CustNo; "Shortcut Dimension 6 Code")
+                column(CustNo; "Shortcut Dimension 5 Code")
                 {
                 }
                 column(GlobalDimension1Code_CustLedgerEntry; "Global Dimension 1 Code")
